@@ -16,7 +16,7 @@ pipeline {
 
         stage('2. Build Fresh Docker Image') {
             steps {
-                sh 'docker build --no-cache -t ${IMAGE_NAME} .'
+                sh 'docker build -t ${IMAGE_NAME} .'
             }
         }
 
