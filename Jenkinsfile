@@ -23,6 +23,11 @@ pipeline {
         stage('3. Load Image into Minikube') {
             steps {
                 sh '''
+                sudo mkdir -p /var/lib/jenkins/.minikube /var/lib/jenkins/.kube
+                sudo cp -r /root/.minikube/* /var/lib/jenkins/.minikube/
+                sudo cp /root/.kube/config /var/lib/jenkins/.kube/
+                sudo sed -i 's|/root/.minikube|/var/lib/jenkins/.minikube|g' /var/lib/jenkins/.kube/config
+                sudo chown -R jenkins:jenkins /var/lib/jenkins/.minikube /var/lib/jenkins/.kube
                 minikube image rm ${IMAGE_NAME} || true
                 minikube image load ${IMAGE_NAME}
                 '''
