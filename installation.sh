@@ -14,7 +14,7 @@ minikube start --driver=docker --cpus=1 --memory=1800mb --force
 kubectl run test-nginx --image=nginx:alpine 
 kubectl get pods 
 
-
+#jenkins instaalltion <<<<<start >>>>>
 
 sudo apt update
 sudo apt install -y fontconfig openjdk-21-jre-headless wget
@@ -31,5 +31,19 @@ sudo systemctl enable --now jenkins
 
 sudo usermod -aG docker jenkins
 sudo systemctl restart jenkins
+#jenkins instaalltion <<<<< END  >>>>>
 
+
+
+#view password
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
+
+
+#Copy the minikube profile and kubeconfig to the jenkins user and fix ownership
+
+sudo mkdir -p /var/lib/jenkins/.minikube /var/lib/jenkins/.kube
+sudo cp -r /root/.minikube/* /var/lib/jenkins/.minikube/
+sudo cp /root/.kube/config /var/lib/jenkins/.kube/
+sudo sed -i 's|/root/.minikube|/var/lib/jenkins/.minikube|g' /var/lib/jenkins/.kube/config
+sudo chown -R jenkins:jenkins /var/lib/jenkins/.minikube /var/lib/jenkins/.kube
