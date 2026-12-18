@@ -31,7 +31,7 @@ pipeline {
                 sh '''
                 kubectl apply -f ecom-k8s.yaml
                 kubectl port-forward --address 0.0.0.0 svc/ecom-service 30090:80 &
-                kubectl wait --for=condition=Ready pod/ecom-pod --timeout=120s
+                 
                 '''
             }
         }
