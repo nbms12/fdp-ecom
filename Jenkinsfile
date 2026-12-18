@@ -2,7 +2,9 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = 'fdp-ecom:v1'
+        IMAGE_NAME    = 'fdp-ecom:v1'
+        MINIKUBE_HOME = '/var/lib/jenkins/.minikube'
+        KUBECONFIG    = '/var/lib/jenkins/.kube/config'
     }
 
     stages {
